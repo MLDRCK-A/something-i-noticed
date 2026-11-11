@@ -16,8 +16,9 @@ export async function getStaticPaths() {
 }
 
 const { piece } = Astro.props;
-const { Content } = await render(piece);
+const { Content, headings } = await render(piece);
 
+const chapters = headings.filter((heading) => heading.depth === 2);
 const wordsPerMinute = 200;
 
 const plainText = piece.body
@@ -38,6 +39,14 @@ const readingMinutes = Math.max(1, Math.ceil(wordCount / wordsPerMinute));
 	number={piece.data.number}
 	published={piece.data.published}
 	readingMinutes={readingMinutes}
+	readingTimeLabel={piece.data.readingTimeLabel}
+	chapters={piece.data.tableOfContents === false
+		? []
+		: piece.data.tableOfContents === true || chapters.length >= 5
+			? chapters
+			: []}
+	coverImage={piece.data.coverImage}
+	coverImageAlt={piece.data.coverImageAlt}
 	socialImage={piece.data.socialImage}
 	socialImageAlt={piece.data.socialImageAlt}
 	epilogue={piece.data.epilogue}

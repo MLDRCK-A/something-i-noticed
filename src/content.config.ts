@@ -12,11 +12,15 @@ const pieces = defineCollection({
 		.object({
 			number: z.number(),
 			title: z.string(),
+			coverImage: z.string().optional(),
+			coverImageAlt: z.string().optional(),
 			description: z.string(),
 			published: z.coerce.date().optional(),
 			draft: z.boolean().default(false),
 			socialImage: z.string().optional(),
 			socialImageAlt: z.string().optional(),
+			readingTimeLabel: z.string().optional(),
+			tableOfContents: z.boolean().optional(),
 
 			epilogue: z
 				.object({
