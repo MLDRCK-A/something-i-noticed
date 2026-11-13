@@ -7,7 +7,7 @@ description: "It started with a few neighborhood cats. Before long, eight of the
 draft: false
 published: 2026-11-11
 readingTimeLabel: "Long-form story"
-socialImage: "/images/pieces/001-cat-colony/cat-friends-social.png"
+socialImage: "/images/pieces/001-cat-colony/cats_outside_collage.webp"
 socialImageAlt: "Seven cats resting together on a carpeted floor, with another cat in the background."
 tableOfContents: true
 
