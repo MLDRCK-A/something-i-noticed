@@ -4,7 +4,8 @@ title: "The Cats Outside My Home"
 coverImage: "/images/pieces/001-cat-colony/cats_outside_collage.webp"
 coverImageAlt: "Collage of cats outside my home"
 description: "It started with a few neighborhood cats. Before long, eight of them had become my friends, and I had a story I never expected to write."
-draft: true
+draft: false
+published: 2026-11-11
 readingTimeLabel: "Long-form story"
 socialImage: "/images/pieces/001-cat-colony/cat-friends-social.png"
 socialImageAlt: "Seven cats resting together on a carpeted floor, with another cat in the background."
@@ -13,6 +14,8 @@ tableOfContents: true
 epilogue:
   message: "Thanks for getting to know my little friends. ❤️"
   supportText: "If this story gave you something too, you can help keep this little cave going."
+  image: "/images/pieces/001-cat-colony/support-cats.webp"
+  imageAlt: "Cave-Drick surrounded by his feline friends, gathered around a computer displaying Something I Noticed."
   showSupport: true
 ---
 
@@ -42,7 +45,7 @@ Karly was a brown-and-white tabby and one of the first cats to become comfortabl
   <img
     src="/images/pieces/001-cat-colony/karly.webp"
     alt="Karly in a cathouse."
-    style="max-width: 350px; width: 100%; height: auto; display: block; margin: 0 auto;"
+    style="max-width: 300px; width: 100%; height: auto; display: block; margin: 0 auto;"
   />
 </figure>
 
@@ -58,20 +61,24 @@ Then there was Kallie, a calico who was almost the complete opposite. She was ca
 
 Kallie also had a talent for finding unusual places to rest. I'd sometimes find her on top of cars, including ours, while Karly frequently preferred hiding underneath them. Kallie would even sneak inside a car if somebody happened to leave a window open, or wander into open garages to find somewhere to hide. She also liked settling underneath chairs and tables, or just about anywhere else she felt comfortable. You know that saying about cats? *If it fits, it sits.* Kallie embodied that philosophy.
 
-![Kallie on top of a car.](/images/pieces/001-cat-colony/kallie-car.webp)
+<figure>
+  <img
+    src="/images/pieces/001-cat-colony/kallie-car.webp"
+    alt="Kallie on top of a car."
+    style="max-width: 400px; width: 100%; height: auto; display: block; margin: 0 auto;"
+  />
+</figure>
 
 
 And finally, there was Trevor.
 
-Trevor was a large tuxedo cat who initially kept his distance from me. But once he became comfortable, he turned out to be one of the friendliest cats I'd ever met. He had a surprisingly high-pitched meow for such a big fellow, something like *Eeaaooow!* Whenever he saw me, he'd come running over, rubbing himself against me and purring. He reminded me of a golden retriever trapped inside a cat's body.
+Trevor was a large tuxedo cat who initially kept his distance from me. But once he became comfortable, he turned out to be one of the friendliest cats I'd ever met. He had a surprisingly high-pitched meow for such a big fellow, something like *Eeaaooow!* Whenever he saw me, he'd come running over, rubbing himself against me and purring. He also enjoyed the little head massages I'd give him. Sometimes, I'd sit outside on the porch, and Trevor would come sit beside me. It became a nice little routine between us, just sitting there and enjoying each other's company. He reminded me of a golden retriever trapped inside a cat's body.
 
 ![Trevor looking ahead.](/images/pieces/001-cat-colony/trevor.webp)
-
 
 Trevor also seemed to get along remarkably well with the other cats. I'd often see him spending time with them, and later, I'd witness just how gentle he could be around kittens. He was an unusually sweet fellow. Eventually, this dude became my homie. I loved that cat.
 
 ![Trevor and Kallie snuggling.](/images/pieces/001-cat-colony/trevor-kallie.webp)
-
 
 Of course, there were other visitors. Batman was a young black cat with a little white marking around his mouth. We became somewhat familiar with each other, although he eventually stopped approaching me. Then there was Scar, a gray tabby who resembled Karly. He was much more feral in his behavior and sometimes picked fights with other cats. Unlike the three regulars, Batman and Scar mostly came by for food before going about their business.
 
@@ -82,7 +89,6 @@ Of course, there were other visitors. Batman was a young black cat with a little
     />
     <figcaption>Left to right: Batman, Scar.</figcaption>
 </figure>
-
 
 There was also Mayor Karl, although she was a different sort of neighborhood resident. Unlike the community cats, Mayor Karl actually had a home. She was a free-roaming house cat who wore an AirTag, and I'd sometimes hear it beep before watching her suddenly run off, apparently heading home. I suspected her owners had trained her to respond to the sound, which I found pretty impressive. She also had a habit of chasing the other cats away, behaving as though she were responsible for enforcing order throughout the neighborhood. That's how she earned her title: Mayor Karl. Despite her rather authoritative attitude toward the other cats, she was generally friendly with me. She'd often come over to greet me whenever we crossed paths, and she still does, even as I'm writing this story.
 
@@ -96,12 +102,17 @@ Not every cat became my friend, and that was perfectly fine. But Karly, Kallie, 
 
 For a while, feeding the cats became part of my everyday routine. During spring, I'd feed them before leaving for work and again when I returned home. Eventually, they began recognizing my schedule. By around 8 PM, they'd already be waiting outside for me. There was something comforting about coming home after a long, tiring day and finding a bunch of cats waiting to greet me.
 
+<figure>
+  <img
+    src="/images/pieces/001-cat-colony/kallie.webp"
+    alt="Kallie eating her meal outside my home."
+    style="max-width: 400px; width: 100%; height: auto; display: block; margin: 0 auto;"
+  />
+</figure>
+
 Sometimes, even my Uber drivers were amazed. Imagine dropping someone off at their house, only to see a colony of cats gathering around them as though they were personal bodyguards. Except the arrangement was actually the other way around.
 
 I was their personal butler. 😑
-
-![Kallie eating her meal outside my home.](/images/pieces/001-cat-colony/kallie.webp)
-
 
 When I had nothing else to do, I'd sometimes sit outside in the driveway and simply watch them. The more time I spent around them, the more I began noticing their relationships with one another. They had their own little social circles. Karly and Kallie seemed particularly close, while Trevor appeared to get along with just about everyone. I'd watch them approach each other and exchange little head bumps, rubbing their faces together as a greeting.
 
@@ -149,8 +160,13 @@ When we returned home, we decided to bring Karly and her little survivor indoors
 
 Franklin.
 
-![Karly nursing Franklin inside a carrier.](/images/pieces/001-cat-colony/karly-franklin.webp)
-
+<figure>
+  <img
+    src="/images/pieces/001-cat-colony/karly-franklin.webp"
+    alt="Karly nursing Franklin inside a carrier."
+    style="max-width: 350px; width: 100%; height: auto; display: block; margin: 0 auto;"
+  />
+</figure>
 
 But there were still two other kittens we needed to take care of. We made a trip to a nearby Ross to buy blankets for Karly and Franklin. While we were out, I also picked up a small shovel. By coincidence, I found a white porcelain statue depicting two cats together, standing about a foot tall. I thought it would make a fitting little headstone for the two kittens who hadn't survived.
 
@@ -179,7 +195,13 @@ We'd settled Karly and Franklin in the bathroom attached to our spare bedroom, w
 
 It reminded me of *Animal Crossing*. You know how villagers move into your island and eventually get their own little houses? Well, I'd just welcomed two new residents, and apparently, I was playing Tom Nook. Except I wasn't charging them a mortgage. Their little house was free.
 
-![Karly and Franklin in their little house](/images/pieces/001-cat-colony/cardboard-house.webp)
+<figure>
+  <img
+    src="/images/pieces/001-cat-colony/cardboard-house.webp"
+    alt="Karly and Franklin in their little house"
+    style="max-width: 300px; width: 100%; height: auto; display: block; margin: 0 auto;"
+  />
+</figure>
 
 Franklin was still tiny and barely moving. He seemed so fragile, although he had his mother looking after him. Meanwhile, Kallie had her own little secret. I knew she'd given birth, but I still had no idea where she'd hidden her kittens. Unlike Karly, she'd usually come into the garage for food before disappearing again. Lately, she'd also been looking particularly thin, which concerned me. I began feeding her more frequently and giving her larger portions.
 
@@ -193,7 +215,13 @@ I wanted to bring Kallie and her kittens indoors, where Karly and Franklin were 
 
 I tried again, this time using food to encourage her to come closer. Thankfully, I managed to get hold of her and place her inside the carrier. With Kallie secured, I carefully collected her four kittens and brought the entire family into the spare bedroom. We had acquired a large playpen through Facebook Marketplace, which turned out to be a convenient little home for them. It was spacious enough to accommodate Kallie, her four kittens, and a litter box.
 
-![Kallie and her litter inside a playpen](/images/pieces/001-cat-colony/playpen.webp)
+<figure>
+  <img
+    src="/images/pieces/001-cat-colony/playpen.webp"
+    alt="Kallie and her litter inside a playpen."
+    style="max-width: 300px; width: 100%; height: auto; display: block; margin: 0 auto;"
+  />
+</figure>
 
 With Karly and Franklin staying in the attached bathroom and Kallie's family settled into the playpen in the bedroom, we now had two mothers and five kittens living under our roof. For a little while, things seemed to be going reasonably well, until I started noticing something concerning about Kallie's kittens.
 
@@ -225,7 +253,6 @@ And so, for a while, this became our everyday life. Karly nursing Franklin, Kall
 
 ![Karly and Kallie nursing their litters.](/images/pieces/001-cat-colony/karly-kallie.webp)
 
-
 ---
 
 ## An Unexpected Complication
@@ -250,14 +277,19 @@ Remember my big tuxedo homie? Well, Trevor was the last of my regular companions
 
 ![Trevor resting on the cool garage floor during a hot afternoon.](/images/pieces/001-cat-colony/trevor-garage.webp)
 
-
 But now that the garage was no longer available as a shelter, I couldn't keep postponing that decision. So I brought Trevor indoors.
 
 Thankfully, he was remarkably cooperative. Unlike Kallie, who'd required a second attempt and a little food-based persuasion, Trevor simply let me pick him up and gently place him inside a carrier. No elaborate trapping operation necessary. Just one big boy getting carried into his temporary accommodation.
 
 I initially brought his carrier into the spare bedroom while I figured out where he could stay. Trevor wasn't particularly happy about being confined, though. He cried quite a bit, and I couldn't help feeling bad for him. But something interesting happened when Karly approached his carrier and began sniffing him through the openings. Trevor seemed to calm down. He was still confined, of course, but he wasn't complaining nearly as much. I wondered whether having someone familiar nearby made the situation a little easier for him.
 
-![Karly approaching Trevor.](/images/pieces/001-cat-colony/karly-trevor.webp)
+<figure>
+  <img
+    src="/images/pieces/001-cat-colony/karly-trevor.webp"
+    alt="Karly approaching Trevor."
+    style="max-width: 300px; width: 100%; height: auto; display: block; margin: 0 auto;"
+  />
+</figure>
 
 By this time, Franklin was becoming more active, so I rearranged our living space. Karly and Franklin moved out of the attached bathroom and into the bedroom, where Kallie and her four kittens were already staying in their playpen. Trevor took over the bathroom, complete with his own litter box, food, and water. Since he hadn't been neutered yet, I kept him separated from the mothers.
 
@@ -296,7 +328,8 @@ Petra was another early climber, so I initially named her Peter, after Spider-Ma
 <figure>
     <img
         src="/images/pieces/001-cat-colony/petra_gwen_standing.webp"
-        alt="Petra and Gwen perched next to each other"
+        alt="Petra and Gwen perched next to each other."
+        style="max-width: 300px; width: 100%; height: auto; display: block; margin: 0 auto;"
     />
     <figcaption>Left to right: Petra, Gwen.</figcaption>
 </figure>
@@ -323,10 +356,9 @@ Of course, the kittens didn't know anything about superheroes. They were just be
 
 ## Watching Them Grow
 
-With eight cats living under our roof, we had settled into a rather unusual routine. Every day, I'd prepare their meals, refill their water, clean their litter boxes, and check on the kittens. The cats had also become quite familiar with my visits. Karly would frequently greet me with her signature “Mrrrrrrrpppp!” while Kallie contributed her own unmistakable “Aawwwww!” Sometimes I'd hear them both calling out, almost like they were performing a little duet. From the attached bathroom, Trevor would join in with his high-pitched “Eeaaooow!” Even the kittens would contribute their own little meows when it was time to eat. They'd even paw at the door or pull at the carpet with their claws to get my attention. Apparently, the household staff needed a reminder that their services were required. Sometimes, Angelica or I would prepare their meals right there in the room while the cats watched, growing increasingly excited as the food came together. Somehow, I liked to think it made mealtime a little more special.
+With eight cats living under our roof, we had settled into a rather unusual routine. Every day, I'd prepare their meals, refill their water, clean their litter boxes, and check on the kittens. Whenever I entered the room to feed them or clean their litter boxes, I'd also offer my closed fist for our usual little head-bump greeting. Apparently, our little handshake had followed us indoors. The cats had also become quite familiar with my visits. Karly would frequently greet me with her signature “Mrrrrrrrpppp!” while Kallie contributed her own unmistakable “Aawwwww!” Sometimes I'd hear them both calling out, almost like they were performing a little duet. From the attached bathroom, Trevor would join in with his high-pitched “Eeaaooow!” Even the kittens would contribute their own little meows when it was time to eat. They'd even paw at the door or pull at the carpet with their claws to get my attention. Apparently, the household staff needed a reminder that their services were required. Sometimes, Angelica or I would prepare their meals right there in the room while the cats watched, growing increasingly excited as the food came together. Somehow, I liked to think it made mealtime a little more special.
 
 ![Kittens sharing meals.](/images/pieces/001-cat-colony/kittens-eating.webp)
-
 
 One of the most remarkable things I witnessed during this experience was motherhood. I'd watched Karly and Kallie care for their kittens since bringing them indoors, and as the weeks passed, I began appreciating just how much attention these little creatures required. Both mothers spent much of their time nursing, grooming, and keeping an eye on their little ones. I did my best to make sure they had everything they needed while they continued raising their families.
 
@@ -376,7 +408,13 @@ Calabria had been living with us long before the colony arrived, and he wasn't e
 
 Franklin wasn't exempt from this treatment. Whenever I brought him into my bedroom, Calabria would sometimes sit at the opposite end of the bed, growling and hissing at the little intruder. Eventually, he'd get up and leave. There were even occasions when Franklin managed to crawl underneath the blanket, leaving Calabria seemingly confused about where he'd disappeared.
 
-![Calabria Hissing at Franklin.](/images/pieces/001-cat-colony/calabria-hissing.webp)
+<figure>
+    <img
+        src="/images/pieces/001-cat-colony/calabria-hissing.webp"
+        alt="Calabria Hissing at Franklin."
+        style="max-width: 300px; width: 100%; height: auto; display: block; margin: 0 auto;"
+    />
+</figure>
 
 I watched their interactions carefully to make sure things didn't get out of hand. Sometimes, Calabria would approach Franklin and deliver a quick, relatively gentle swat to his head.
 
@@ -475,7 +513,14 @@ So I started paying closer attention to her behavior.
 
 One thing I'd noticed was that Kallie was always watching me. Whenever I entered the room, she'd often position herself somewhere elevated, perhaps on a bed or desk, where she could observe my movements. If I approached too quickly, she'd become alert. If I got too close, she'd move away. Sometimes, she'd simply stare at me as though she were trying to figure out what I was going to do next.
 
-![Kallie observing me.](/images/pieces/001-cat-colony/kallie-stare.webp)
+<figure>
+    <img
+        src="/images/pieces/001-cat-colony/kallie-stare.webp"
+        alt="Kallie observing me."
+        style="max-width: 350px; width: 100%; height: auto; display: block; margin: 0 auto;"
+    />
+</figure>
+
 
 And that got me thinking. I was watching Kallie, trying to understand how she behaved. But Kallie was also watching me. We were both observing each other, although for different reasons. While I was trying to figure out how she might respond to my movements, she seemed to be paying just as much attention to what I might do next.
 
@@ -809,7 +854,7 @@ And judging by the stories she shared, they were certainly giving her plenty to 
   <img
     src="/images/pieces/001-cat-colony/cat-tree.webp"
     alt="Cats on cat tree."
-    style="max-width: 350px; width: 100%; height: auto; display: block; margin: 0 auto;"
+    style="max-width: 290px; width: 100%; height: auto; display: block; margin: 0 auto;"
   />
   <figcaption>
     Photo courtesy of Sharline.

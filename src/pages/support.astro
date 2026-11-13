@@ -46,62 +46,71 @@ const socialImageAlt =
     </head>
 
     <body>
-        <nav>
-            <a href="/">Something I Noticed</a>
-        </nav>
+        <div class="page-layout">
+            <nav>
+                <a href="/">Something I Noticed</a>
+            </nav>
 
-        <main>
-            <header>
-                <p class="eyebrow">Support</p>
-                <h1>Keep this going.</h1>
-            </header>
+            <main>
+                <section class="support-layout">
+                    <!-- Heading and illustration -->
+                    <div class="support-visual">
+                        <header>
+                            <p class="eyebrow">Support</p>
+                            <h1>Keep this going.</h1>
+                        </header>
 
-            <section class="prose">
-                <p>
-                    Something I Noticed is free to read. There are no paywalls,
-                    advertisements, or locked articles.
-                </p>
+                        <figure class="support-art">
+                            <img
+                                src="/images/site/support-caveman.png"
+                                alt="A winking caveman giving a thumbs up."
+                            />
+                        </figure>
+                    </div>
 
-                <p>
-                    If something here was worth your time and you'd like to
-                    support the writing, you can leave a one-time tip.
-                </p>
+                    <!-- Explanation and support action -->
+                    <div class="support-copy prose">
+                        <p>
+                            Something I Noticed is free to read. There are no
+                            paywalls, advertisements, or locked articles.
+                        </p>
 
-                <div class="support-action">
-                    <a
-                        class="support-button"
-                        href="https://buy.stripe.com/8x214hg0f3hNcFh8JybMQ00"
-                    >
-                        Support the writing
-                    </a>
-                </div>
+                        <p>
+                            If something here was worth your time and you'd like
+                            to support the writing, you can leave a one-time
+                            tip.
+                        </p>
 
-                <figure class="support-art">
-                    <img
-                        src="/images/site/support-caveman.png"
-                        alt="A winking caveman giving a thumbs up."
-                    />
-                </figure>
+                        <div class="support-action">
+                            <a
+                                class="support-button"
+                                href="https://buy.stripe.com/8x214hg0f3hNcFh8JybMQ00"
+                            >
+                                Support the writing
+                            </a>
+                        </div>
 
-                <p>
-                    Support is completely optional. Reading, sharing, or simply
-                    thinking about something I wrote is already participation.
-                </p>
+                        <div class="support-details">
+                            <p>
+                                Support is completely optional. Reading,
+                                sharing, or simply thinking about something I
+                                wrote is already participation.
+                            </p>
 
-                <p>
-                    Support helps cover the small costs of keeping this place
-                    running and gives me more room to keep writing.
-                </p>
+                            <p>
+                                Support helps cover the small costs of keeping
+                                this place running and gives me more room to
+                                keep writing.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+            </main>
 
-                <p>
-                    And, realistically, some of it may become a matcha latte. 🍵
-                </p>
-            </section>
-        </main>
-
-        <footer>
-            <a href="/">Back home</a>
-        </footer>
+            <footer>
+                <a href="/">Back home</a>
+            </footer>
+        </div>
     </body>
 </html>
 
@@ -122,6 +131,8 @@ const socialImageAlt =
         font-family: Arial, Helvetica, sans-serif;
         line-height: 1.7;
     }
+
+    /* Shared layout */
 
     nav,
     main,
@@ -144,6 +155,8 @@ const socialImageAlt =
         color: #edf3ec;
     }
 
+    /* Heading */
+
     header {
         padding-block: clamp(4rem, 12vw, 8rem);
     }
@@ -165,7 +178,25 @@ const socialImageAlt =
         line-height: 0.95;
     }
 
+    /* Artwork */
+
+    .support-art {
+        width: 100%;
+        max-width: 500px;
+        margin: 0.5rem 0 0;
+        transform: translateX(40px);
+    }
+
+    .support-art img {
+        display: block;
+        width: 100%;
+        height: auto;
+    }
+
+    /* Text */
+
     .prose {
+        min-width: 0;
         max-width: 680px;
         font-size: clamp(1.05rem, 2vw, 1.2rem);
     }
@@ -175,16 +206,7 @@ const socialImageAlt =
         color: #c4d0c7;
     }
 
-    .support-art {
-        max-width: 420px;
-        margin: 3rem auto 4rem;
-    }
-
-    .support-art img {
-        display: block;
-        width: 100%;
-        height: auto;
-    }
+    /* Support button */
 
     .support-action {
         text-align: center;
@@ -208,19 +230,122 @@ const socialImageAlt =
         color: #0b2118;
     }
 
-    h2 {
-        margin-block: 3.5rem 1.25rem;
-        color: #edf3ec;
-        font-size: clamp(1.6rem, 4vw, 2.2rem);
-        font-weight: 500;
-        letter-spacing: -0.03em;
-    }
+    /* Footer */
 
     footer {
         margin-top: 6rem;
         padding-block: 3rem;
         border-top: 1px solid rgba(237, 243, 236, 0.14);
     }
+
+    /* Desktop layout */
+
+    @media (min-width: 900px) {
+        .page-layout {
+            width: min(100% - 4rem, 1500px);
+            min-height: 100vh;
+            margin-inline: auto;
+
+            display: flex;
+            flex-direction: column;
+        }
+
+        nav,
+        main,
+        footer {
+            width: 100%;
+            margin-inline: 0;
+        }
+
+        nav {
+            padding-block: 1.5rem;
+        }
+
+        main {
+            flex: 1;
+            display: flex;
+            align-items: center;
+        }
+
+        /* Illustration left, support content right */
+
+        .support-layout {
+            display: grid;
+            grid-template-columns:
+                minmax(0, 1.15fr)
+                minmax(0, 1fr);
+            gap: clamp(2rem, 5vw, 5rem);
+            align-items: center;
+            width: 100%;
+        }
+
+        .support-visual {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            min-width: 0;
+        }
+
+        header {
+            padding: 0;
+        }
+
+        h1 {
+            font-size: clamp(2.5rem, 3.5vw, 3.75rem);
+        }
+
+        .support-art {
+            width: 100%;
+            max-width: 500px;
+            margin: 0.5rem 0 0;
+        }
+
+        /* Right column */
+
+        .support-copy {
+            max-width: 590px;
+            padding-top: 2rem;
+        }
+
+        .prose {
+            font-size: clamp(1rem, 1.2vw, 1.15rem);
+        }
+
+        .prose p {
+            margin-bottom: 1.25em;
+        }
+
+        /* Center support button */
+
+        .support-action {
+            text-align: center;
+        }
+
+        .support-button {
+            margin-block: 0.5rem 1.5rem;
+        }
+
+        /* Separate optional support explanation */
+
+        .support-details {
+            margin-top: 0.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(237, 243, 236, 0.14);
+        }
+
+        .support-details p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Compact desktop footer */
+
+        footer {
+            margin-top: 0;
+            padding-block: 0.75rem 1rem;
+        }
+    }
+
+    /* Mobile layout */
 
     @media (max-width: 600px) {
         nav,
@@ -229,12 +354,50 @@ const socialImageAlt =
             width: min(100% - 2rem, 760px);
         }
 
-        header {
-            padding-block: 4rem;
+        /* Reduce gap beneath site navigation */
+
+        nav {
+            padding-block: 1.25rem;
         }
 
+        /* Bring heading closer to navigation */
+
+        header {
+            padding-block: 1.5rem 0;
+        }
+
+        /* Compact heading */
+
+        h1 {
+            font-size: clamp(2.5rem, 10vw, 3.5rem);
+        }
+
+        /* Larger, centered artwork without desktop offset */
+
         .support-art {
-            margin-block: 2.5rem 3rem;
+            width: 100%;
+            max-width: 420px;
+            margin: 0.5rem auto 1.5rem;
+            transform: none;
+        }
+
+        /* Reduce paragraph spacing */
+
+        .prose p {
+            margin-bottom: 1.25em;
+        }
+
+        /* Keep button centered */
+
+        .support-action {
+            text-align: center;
+        }
+
+        /* Compact footer */
+
+        footer {
+            margin-top: 3rem;
+            padding-block: 1.5rem;
         }
     }
 </style>

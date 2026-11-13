@@ -14,6 +14,8 @@ const socialImageAlt =
 const pieces = (await getCollection("pieces"))
 	.filter((piece) => !piece.data.draft)
 	.sort((a, b) => b.data.published.getTime() - a.data.published.getTime());
+
+const latestPiece = pieces[0];
 ---
 
 <html lang="en">
@@ -21,7 +23,7 @@ const pieces = (await getCollection("pieces"))
 		<meta charset="utf-8" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="icon" href="/favicon.ico" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
 		<meta name="viewport" content="width=device-width" />
 		<meta name="generator" content={Astro.generator} />
 
@@ -43,6 +45,7 @@ const pieces = (await getCollection("pieces"))
 		<meta name="twitter:description" content={siteDescription} />
 		<meta name="twitter:image" content={socialImageURL} />
 		<meta name="twitter:image:alt" content={socialImageAlt} />
+
 		<link
 			rel="alternate"
 			type="application/rss+xml"
@@ -52,249 +55,384 @@ const pieces = (await getCollection("pieces"))
 	</head>
 
 	<body>
-		<header class="hero">
-			<div class="hero-copy">
-				<h1>Something I <span>Noticed</span></h1>
-				<p>{siteDescription}</p>
-			</div>
+		<div class="home-layout">
+			<header class="hero">
+				<div class="hero-copy">
+					<h1>
+						Something I <span>Noticed</span>
+					</h1>
+					<p>{siteDescription}</p>
+				</div>
 
-			<img
-				class="hero-art"
-				src="/images/site/home-banner.png"
-				alt="A caveman and cat sitting beside a campfire, overlooking a distant city."
-			/>
-		</header>
-		<main>
-			<section class="latest">
-				<h2>Latest</h2>
+				<img
+					class="hero-art"
+					src="/images/site/home-banner.png"
+					alt="A caveman and cat sitting beside a campfire, overlooking a distant city."
+				/>
+			</header>
 
-				<div class="piece-list">
-					{
-						pieces.length > 0 ? (
-							pieces.map((piece) => (
-								<article class="piece">
-									<a href={`/pieces/${piece.id}/`}>
+			<main>
+				<!-- Latest Piece -->
+				<section class="latest">
+					<h2>Latest Piece</h2>
+
+					<div class="piece-list">
+						{latestPiece ? (
+							<article class="piece">
+								<a href={`/pieces/${latestPiece.id}/`}>
+									{/*
 										<p class="piece-number">
-											{String(piece.data.number).padStart(
-												3,
-												"0",
-											)}
+											{String(
+												latestPiece.data.number,
+											).padStart(3, "0")}
 										</p>
+									*/}
 
-										<h3>{piece.data.title}</h3>
+									<h3>{latestPiece.data.title}</h3>
 
-										<p class="piece-description">
-											{piece.data.description}
-										</p>
-									</a>
-								</article>
-							))
+									<p class="piece-description">
+										{latestPiece.data.description}
+									</p>
+								</a>
+							</article>
 						) : (
 							<p class="empty-state">
 								The first piece is being written.
 							</p>
-						)
-					}
-				</div>
-			</section>
-		</main>
+						)}
+					</div>
+				</section>
 
-		<footer>
-			<a href="/about/">About</a>
-			<a href="/support/">Support</a>
-			<a href="/rss.xml">RSS</a>
-		</footer>
-	</body>
+				<!-- Recent Entry -->
+				<section class="recent-entry">
+					<h2>Recent Entry</h2>
 
-	<style>
-		:global(*) {
-			box-sizing: border-box;
-		}
+					<!-- Temporary preview until Entries are implemented -->
+					<p class="entry-placeholder">
+						Small observations, photographs, and updates.
+					</p>
+				</section>
+			</main>
 
-		:global(html) {
-			background: #0b2118;
-		}
+			<footer>
+				<a href="/pieces/">Pieces</a>
+				<a href="/entries/">Entries</a>
+				<a href="/about/">About</a>
+				<a href="/support/">Support</a>
+				<a href="/rss.xml">RSS</a>
+			</footer>
+		</div>
 
-		:global(body) {
-			margin: 0;
-			min-height: 100vh;
-			background: #0b2118;
-			color: #edf3ec;
-			font-family: Arial, Helvetica, sans-serif;
-			line-height: 1.6;
-		}
-
-		.hero,
-		main,
-		footer {
-			width: min(100% - 3rem, 1100px);
-			margin-inline: auto;
-		}
-
-		.hero {
-			padding-block: 5rem 3rem;
-		}
-
-		.hero-copy {
-			position: relative;
-			z-index: 1;
-		}
-
-		.hero-art {
-			display: block;
-			width: 100%;
-			height: auto;
-			margin-top: 2rem;
-		}
-
-		/* Desktop only */
-		@media (min-width: 768px) {
-			.hero {
-				padding-top: 3rem;
+		<style>
+			:global(*) {
+				box-sizing: border-box;
 			}
 
-			.hero-art {
-				width: auto;
-				max-width: 100%;
-				max-height: 45vh;
-				object-fit: contain;
-				margin-left: 0;
-				margin-right: auto;
+			:global(html) {
+				background: #0b2118;
 			}
-		}
-		h1 {
-			max-width: 850px;
-			margin: 0;
-			font-size: clamp(3rem, 8vw, 7rem);
-			font-weight: 600;
-			letter-spacing: -0.05em;
-			line-height: 0.95;
-		}
 
-		h1 span {
-			display: block;
-		}
+			:global(body) {
+				margin: 0;
+				min-height: 100vh;
+				background: #0b2118;
+				color: #edf3ec;
+				font-family: Arial, Helvetica, sans-serif;
+				line-height: 1.6;
+			}
 
-		.hero-copy > p {
-			max-width: 520px;
-			margin-top: 2rem;
-			color: #a9bcae;
-			font-size: clamp(1rem, 2vw, 1.25rem);
-		}
-
-		h2 {
-			margin: 0;
-			color: #8fb59a;
-			font-size: 0.8rem;
-			font-weight: 600;
-			text-transform: uppercase;
-			letter-spacing: 0.18em;
-		}
-
-		.piece-list {
-			margin-top: 2rem;
-		}
-
-		.piece {
-			border-top: 1px solid rgba(237, 243, 236, 0.14);
-		}
-
-		.piece a {
-			display: block;
-			padding-block: 3rem;
-			color: inherit;
-			text-decoration: none;
-		}
-
-		.piece-number {
-			margin: 0;
-			color: #8fb59a;
-			font-size: 0.85rem;
-			letter-spacing: 0.08em;
-		}
-
-		.piece h3 {
-			max-width: 850px;
-			margin-block: 0.5rem;
-			font-size: clamp(1.8rem, 4vw, 3rem);
-			font-weight: 500;
-			letter-spacing: -0.03em;
-			line-height: 1.1;
-		}
-
-		.piece-description {
-			max-width: 620px;
-			margin-block: 0.75rem 0;
-			color: #b9c8bd;
-		}
-
-		.piece a:hover h3,
-		.piece a:focus-visible h3 {
-			color: #b7d8bf;
-		}
-
-		.piece a:focus-visible {
-			outline: 2px solid #b7d8bf;
-			outline-offset: 0.5rem;
-		}
-
-		.empty-state {
-			padding-block: 3rem;
-			border-top: 1px solid rgba(237, 243, 236, 0.14);
-			color: #b9c8bd;
-		}
-
-		footer {
-			display: flex;
-			gap: 1.5rem;
-			margin-top: 6rem;
-			padding-block: 3rem;
-			border-top: 1px solid rgba(237, 243, 236, 0.14);
-			color: #8fa197;
-		}
-
-		footer a {
-			color: #8fa197;
-			text-decoration: none;
-		}
-
-		footer a:hover,
-		footer a:focus-visible {
-			color: #edf3ec;
-		}
-
-		@media (max-width: 600px) {
 			.hero,
 			main,
 			footer {
-				width: min(100% - 2rem, 1100px);
+				width: min(100% - 3rem, 1100px);
+				margin-inline: auto;
 			}
 
 			.hero {
-				padding-block: 3rem 2rem;
+				padding-block: 5rem 3rem;
+			}
+
+			.hero-copy {
+				position: relative;
+				z-index: 1;
 			}
 
 			.hero-art {
-				margin-top: 2.5rem;
+				display: block;
+				width: 100%;
+				height: auto;
+				margin-top: 2rem;
 			}
 
 			h1 {
-				font-size: clamp(3rem, 15vw, 4.5rem);
-				line-height: 0.9;
+				max-width: 850px;
+				margin: 0;
+				font-size: clamp(3rem, 8vw, 7rem);
+				font-weight: 600;
+				letter-spacing: -0.05em;
+				line-height: 0.95;
+			}
+
+			h1 span {
+				display: block;
 			}
 
 			.hero-copy > p {
-				margin-top: 1.5rem;
-				font-size: 1rem;
+				max-width: 520px;
+				margin-top: 2rem;
+				color: #a9bcae;
+				font-size: clamp(1rem, 2vw, 1.25rem);
+			}
+
+			h2 {
+				margin: 0;
+				color: #8fb59a;
+				font-size: 0.8rem;
+				font-weight: 600;
+				text-transform: uppercase;
+				letter-spacing: 0.18em;
+			}
+
+			/* Consistent heading dividers */
+
+			.latest h2,
+			.recent-entry h2 {
+				padding-bottom: 1.5rem;
+				border-bottom: 1px solid rgba(237, 243, 236, 0.14);
+				margin-bottom: 1.5rem;
+			}
+
+			/* Latest Piece */
+
+			.piece-list {
+				margin-top: 0;
+			}
+
+			.piece {
+				border-top: none;
 			}
 
 			.piece a {
-				padding-block: 2rem;
+				display: block;
+				padding-block: 1.5rem;
+				color: inherit;
+				text-decoration: none;
+			}
+
+			.piece-number {
+				margin: 0;
+				color: #8fb59a;
+				font-size: 0.85rem;
+				letter-spacing: 0.08em;
 			}
 
 			.piece h3 {
-				font-size: 2rem;
+				max-width: 850px;
+				margin-block: 0.5rem;
+				font-size: clamp(1.8rem, 4vw, 3rem);
+				font-weight: 500;
+				letter-spacing: -0.03em;
+				line-height: 1.1;
 			}
-		}
-	</style>
+
+			.piece-description {
+				max-width: 620px;
+				margin-block: 0.75rem 0;
+				color: #b9c8bd;
+			}
+
+			.piece a:hover h3,
+			.piece a:focus-visible h3 {
+				color: #b7d8bf;
+			}
+
+			.piece a:focus-visible {
+				outline: 2px solid #b7d8bf;
+				outline-offset: 0.5rem;
+			}
+
+			.empty-state {
+				padding-block: 3rem;
+				color: #b9c8bd;
+			}
+
+			/* Recent Entry preview */
+
+			.recent-entry {
+				border-top: none;
+				padding-top: 0;
+			}
+
+			.entry-placeholder {
+				margin-block: 0;
+				color: #b9c8bd;
+				font-size: 1rem;
+			}
+
+			/* Footer */
+
+			footer {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 1.5rem;
+				margin-top: 6rem;
+				padding-block: 3rem;
+				border-top: 1px solid rgba(237, 243, 236, 0.14);
+				color: #8fa197;
+			}
+
+			footer a {
+				color: #8fa197;
+				text-decoration: none;
+			}
+
+			footer a:hover,
+			footer a:focus-visible {
+				color: #edf3ec;
+			}
+
+			/* Desktop: single-screen illustrated homepage */
+
+			@media (min-width: 900px) {
+				.home-layout {
+					width: min(100% - 4rem, 1500px);
+					min-height: 100vh;
+					margin-inline: auto;
+
+					display: grid;
+					grid-template-columns:
+						minmax(0, 1.15fr)
+						minmax(0, 1fr);
+					grid-template-rows: minmax(0, 1fr) auto;
+					column-gap: clamp(2rem, 5vw, 5rem);
+					align-items: center;
+
+					padding-bottom: 2rem;
+				}
+
+				.hero,
+				main,
+				footer {
+					width: 100%;
+					margin: 0;
+				}
+
+				.hero {
+					grid-column: 1;
+					grid-row: 1;
+					position: relative;
+					padding: 2rem 0;
+				}
+
+				.hero-copy {
+					position: relative;
+					z-index: 2;
+					text-align: left;
+					transform: none;
+				}
+
+				.hero-copy h1 {
+					max-width: none;
+					font-size: clamp(2.5rem, 4vw, 4.5rem);
+					white-space: normal;
+				}
+
+				.hero-copy h1 span {
+					display: inline;
+				}
+
+				.hero-copy > p {
+					max-width: 450px;
+					margin-top: 1.5rem;
+				}
+
+				.hero-art {
+					width: 110%;
+					max-width: none;
+					max-height: 55vh;
+					height: auto;
+					object-fit: contain;
+					object-position: left center;
+					margin-top: 1rem;
+				}
+
+				main {
+					grid-column: 2;
+					grid-row: 1;
+
+					align-self: stretch;
+
+					display: flex;
+					flex-direction: column;
+					justify-content: flex-start;
+					gap: 3rem;
+
+					position: relative;
+					z-index: 3;
+
+					padding-left: 2rem;
+					padding-top: clamp(5rem, 15vh, 9rem);
+					padding-bottom: 2rem;
+				}
+
+				.piece h3 {
+					font-size: clamp(2rem, 3vw, 3rem);
+				}
+
+				.piece-description {
+					max-width: 440px;
+				}
+
+				footer {
+					grid-column: 1 / -1;
+					grid-row: 2;
+
+					display: flex;
+					flex-wrap: nowrap;
+					justify-content: space-between;
+					align-items: center;
+					gap: 1.5rem;
+
+					margin: 0;
+					padding-block: 1rem;
+				}
+			}
+
+			/* Preserve existing mobile layout */
+
+			@media (max-width: 600px) {
+				.hero,
+				main,
+				footer {
+					width: min(100% - 2rem, 1100px);
+				}
+
+				.hero {
+					padding-block: 3rem 2rem;
+				}
+
+				.hero-art {
+					margin-top: 2.5rem;
+				}
+
+				h1 {
+					font-size: clamp(3rem, 15vw, 4.5rem);
+					line-height: 0.9;
+				}
+
+				.hero-copy > p {
+					margin-top: 1.5rem;
+					font-size: 1rem;
+				}
+
+				.piece a {
+					padding-block: 2rem;
+				}
+
+				.piece h3 {
+					font-size: 2rem;
+				}
+			}
+		</style>
+	</body>
 </html>

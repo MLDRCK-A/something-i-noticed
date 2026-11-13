@@ -46,217 +46,353 @@ const socialImageAlt =
 	</head>
 
 	<body>
-		<nav>
-			<a href="/">Something I Noticed</a>
-		</nav>
+		<div class="page-layout">
+			<nav>
+				<a href="/">Something I Noticed</a>
+			</nav>
 
-		<main>
-			<header>
-				<p class="eyebrow">About</p>
-				<h1>I notice things.</h1>
-			</header>
+			<main>
+				<!-- Introduction -->
+				<section class="intro">
+					<div class="intro-visual">
+						<header>
+							<p class="eyebrow">About</p>
+							<h1>I notice things.</h1>
+						</header>
 
-			<!-- Caveman artwork introduces the page -->
-			<figure class="about-art">
-				<img
-					src="/images/site/about-caveman.png"
-					alt="A caveman sitting at a computer, looking at a photograph of a person and cat on the screen."
-				/>
-			</figure>
+						<figure class="about-art">
+							<img
+								src="/images/site/about-caveman.png"
+								alt="A caveman sitting at a computer, looking at a photograph of a person and cat on the screen."
+							/>
+						</figure>
+					</div>
 
-			<section class="prose">
-				<p>
-					Something I Noticed is where I write about things I
-					encounter in ordinary life and follow them wherever they
-					lead.
-				</p>
+					<div class="intro-copy prose">
+						<p>
+							Hey! The name's Meldrick, but you can call me Drick.
+							Welcome to Something I Noticed!
+						</p>
 
-				<p>
-					Sometimes that starts with cats. Sometimes technology,
-					music, cooking, a conversation, or something I was tinkering
-					with. I usually don't know where an observation will end
-					when I begin writing about it.
-				</p>
+						<p>
+							I started this website because I wanted a little
+							place of my own on the internet, somewhere I could
+							express my creativity, share my experiences, and put
+							my thoughts into words.
+						</p>
 
-				<p>
-					The point isn't to hand you a philosophy or tell you what to
-					think. I'm documenting what I noticed, what I thought about
-					it, what I tried, and what changed in my understanding.
-				</p>
+						<p>
+							I've always thought of life as something to
+							experience and explore. There are so many things to
+							encounter, learn about, enjoy, and occasionally make
+							a mess of along the way. This website is where I
+							document some of those experiences and the thoughts
+							that come with them.
+						</p>
 
-				<h2>How I make this</h2>
+						<p>
+							Sometimes that starts with cats. Other times, it's
+							technology, music, philosophy, cooking, a
+							conversation, something I've been tinkering with, or
+							just life in general. I usually don't know where an
+							observation will take me when I begin writing about
+							it, and that's part of what makes it interesting.
+						</p>
 
-				<p>
-					I use contemporary tools as part of my creative process,
-					including language models for things such as editing,
-					research assistance, coding, and working through ideas. When
-					generative tools materially contribute to a piece or its
-					visuals, I aim to be transparent about that process.
-				</p>
+						<p>
+							I write about what I notice, the questions that come
+							to mind, how I make sense of things, what I try, and
+							how my understanding changes along the way.
+						</p>
+					</div>
 
-				<p>
-					The observations, experiences, judgments, and final
-					editorial decisions remain my own.
-				</p>
+					<!-- Creative process and contact -->
+					<div class="details">
+						<section class="prose">
+							<h2>How I make this</h2>
 
-				<h2>Get in touch</h2>
+							<p>
+								I use contemporary tools as part of my creative
+								process, including language models for things
+								such as editing, research assistance, coding,
+								and working through ideas. When generative tools
+								materially contribute to a piece or its visuals,
+								I aim to be transparent about that process.
+							</p>
 
-				<p>
-					Have a question, a different perspective, or something you
-					noticed yourself? Feel free to send it my way.
-				</p>
+							<p>
+								The observations, experiences, judgments, and
+								final editorial decisions remain my own.
+							</p>
+						</section>
 
-				<p>
-					<a
-						class="contact-email"
-						href="mailto:somethinginoticed@duck.com?subject=Something%20I%20Noticed"
-					>
-						somethinginoticed@duck.com
-					</a>
-				</p>
-			</section>
-		</main>
+						<section class="prose">
+							<h2>Get in touch</h2>
 
-		<footer>
-			<a href="/">Back home</a>
-		</footer>
+							<p>
+								Have a question, a different perspective, or
+								something you noticed yourself? Feel free to
+								send it my way.
+							</p>
+
+							<p>
+								<a
+									class="contact-email"
+									href="mailto:somethinginoticed@duck.com?subject=Something%20I%20Noticed"
+								>
+									somethinginoticed@duck.com
+								</a>
+							</p>
+						</section>
+					</div>
+				</section>
+
+				<footer>
+					<a href="/">Back home</a>
+				</footer>
+			</main>
+		</div>
 	</body>
-</html>
 
-<style>
-	:global(*) {
-		box-sizing: border-box;
-	}
+	<style>
+		:global(*) {
+			box-sizing: border-box;
+		}
 
-	:global(html) {
-		background: #0b2118;
-	}
+		:global(html) {
+			background: #0b2118;
+		}
 
-	:global(body) {
-		margin: 0;
-		min-height: 100vh;
-		background: #0b2118;
-		color: #edf3ec;
-		font-family: Arial, Helvetica, sans-serif;
-		line-height: 1.7;
-	}
+		:global(body) {
+			margin: 0;
+			min-height: 100vh;
+			background: #0b2118;
+			color: #edf3ec;
+			font-family: Arial, Helvetica, sans-serif;
+			line-height: 1.7;
+		}
 
-	nav,
-	main,
-	footer {
-		width: min(100% - 3rem, 760px);
-		margin-inline: auto;
-	}
+		/* Shared layout */
 
-	nav {
-		padding-block: 2rem;
-	}
-
-	a {
-		color: #a9cbb2;
-		text-decoration: none;
-	}
-
-	a:hover,
-	a:focus-visible {
-		color: #edf3ec;
-	}
-
-	/* Page heading */
-
-	header {
-		padding-top: 0rem;
-		padding-bottom: 0;
-	}
-
-	.eyebrow {
-		margin: 0 0 1rem;
-		color: #8fb59a;
-		font-size: 0.8rem;
-		font-weight: 600;
-		letter-spacing: 0.18em;
-		text-transform: uppercase;
-	}
-
-	h1 {
-		margin: 0;
-		font-size: clamp(3rem, 9vw, 6rem);
-		font-weight: 600;
-		letter-spacing: -0.05em;
-		line-height: 0.95;
-	}
-
-	/* Caveman illustration */
-
-	.about-art {
-		margin: 0rem auto 3rem;
-		max-width: 560px;
-	}
-
-	.about-art img {
-		display: block;
-		width: 100%;
-		height: auto;
-	}
-
-	/* About text */
-
-	.prose {
-		max-width: 680px;
-		font-size: clamp(1.05rem, 2vw, 1.2rem);
-	}
-
-	.prose p {
-		margin-block: 0 1.5em;
-		color: #c4d0c7;
-	}
-
-	h2 {
-		margin-block: 3.5rem 1.25rem;
-		color: #edf3ec;
-		font-size: clamp(1.6rem, 4vw, 2.2rem);
-		font-weight: 500;
-		letter-spacing: -0.03em;
-	}
-
-	/* Contact */
-
-	.contact-email {
-		color: #a9cbb2;
-		text-decoration: underline;
-		text-underline-offset: 4px;
-		overflow-wrap: anywhere;
-	}
-
-	.contact-email:hover,
-	.contact-email:focus-visible {
-		color: #edf3ec;
-	}
-
-	/* Footer */
-
-	footer {
-		margin-top: 6rem;
-		padding-block: 3rem;
-		border-top: 1px solid rgba(237, 243, 236, 0.14);
-	}
-
-	/* Mobile */
-
-	@media (max-width: 600px) {
 		nav,
 		main,
 		footer {
-			width: min(100% - 2rem, 760px);
+			width: min(100% - 3rem, 760px);
+			margin-inline: auto;
+		}
+
+		nav {
+			padding-block: 2rem;
+		}
+
+		a {
+			color: #a9cbb2;
+			text-decoration: none;
+		}
+
+		a:hover,
+		a:focus-visible {
+			color: #edf3ec;
+		}
+
+		/* Introduction */
+
+		.intro-visual {
+			min-width: 0;
 		}
 
 		header {
-			padding-top: 0rem;
-			padding-bottom: 0;
+			padding: 0;
 		}
 
-		.about-art {
-			margin: 0 auto 2.5rem;
+		.eyebrow {
+			margin: 0 0 1rem;
+			color: #8fb59a;
+			font-size: 0.8rem;
+			font-weight: 600;
+			letter-spacing: 0.18em;
+			text-transform: uppercase;
 		}
-	}
-</style>
+
+		h1 {
+			margin: 0;
+			font-size: clamp(3rem, 9vw, 6rem);
+			font-weight: 600;
+			letter-spacing: -0.05em;
+			line-height: 0.95;
+		}
+
+		/* Artwork */
+
+		.about-art {
+			margin: 0 auto 3rem;
+			max-width: 560px;
+		}
+
+		.about-art img {
+			display: block;
+			width: 100%;
+			height: auto;
+		}
+
+		/* Text */
+
+		.prose {
+			min-width: 0;
+			max-width: 680px;
+			font-size: clamp(1.05rem, 2vw, 1.2rem);
+		}
+
+		.prose p {
+			margin-block: 0 1.5em;
+			color: #c4d0c7;
+		}
+
+		h2 {
+			margin-block: 3.5rem 1.25rem;
+			color: #edf3ec;
+			font-size: clamp(1.6rem, 4vw, 2.2rem);
+			font-weight: 500;
+			letter-spacing: -0.03em;
+		}
+
+		/* Contact */
+
+		.contact-email {
+			color: #a9cbb2;
+			text-decoration: underline;
+			text-underline-offset: 4px;
+			overflow-wrap: anywhere;
+		}
+
+		.contact-email:hover,
+		.contact-email:focus-visible {
+			color: #edf3ec;
+		}
+
+		/* Footer */
+
+		footer {
+			margin-top: 6rem;
+			padding-block: 3rem;
+			border-top: 1px solid rgba(237, 243, 236, 0.14);
+		}
+
+		/* Desktop layout */
+
+		@media (min-width: 900px) {
+			.page-layout {
+				width: min(100% - 4rem, 1500px);
+				min-height: 100vh;
+				margin-inline: auto;
+
+				display: flex;
+				flex-direction: column;
+			}
+
+			nav,
+			main,
+			footer {
+				width: 100%;
+				margin-inline: 0;
+			}
+
+			nav {
+				padding-block: 1.5rem;
+			}
+
+			main {
+				flex: 1;
+			}
+
+			/* Two-column introduction */
+
+			.intro {
+				display: grid;
+				grid-template-columns:
+					minmax(0, 1fr)
+					minmax(0, 1fr);
+				column-gap: clamp(2rem, 5vw, 5rem);
+				row-gap: 1.5rem;
+				align-items: start;
+			}
+
+			.intro-visual {
+				display: flex;
+				flex-direction: column;
+				align-items: flex-start;
+			}
+
+			h1 {
+				font-size: clamp(2.5rem, 3.5vw, 3.75rem);
+			}
+
+			.about-art {
+				width: 100%;
+				max-width: 500px;
+				margin: 0.25rem 0 0;
+			}
+
+			/* Remove excessive space above introduction */
+
+			.intro-copy {
+				max-width: 590px;
+				padding-top: 1rem;
+			}
+
+			.intro-copy p:last-child {
+				margin-bottom: 0;
+			}
+
+			/* Full-width information below introduction */
+
+			.details {
+				grid-column: 1 / -1;
+
+				display: grid;
+				grid-template-columns:
+					minmax(0, 1fr)
+					minmax(0, 1fr);
+				gap: clamp(2rem, 5vw, 5rem);
+
+				margin-top: 0;
+				padding-top: 1.5rem;
+				border-top: 1px solid rgba(237, 243, 236, 0.14);
+			}
+
+			.details h2 {
+				margin-block: 0 1.25rem;
+				font-size: clamp(1.6rem, 2.5vw, 2rem);
+			}
+
+			.prose {
+				font-size: clamp(1rem, 1.2vw, 1.15rem);
+			}
+
+			.prose p {
+				margin-bottom: 1em;
+			}
+
+			/* Compact desktop footer */
+
+			footer {
+				margin-top: 2rem;
+				padding-block: 1.5rem;
+			}
+		}
+
+		/* Mobile layout */
+
+		@media (max-width: 600px) {
+			nav,
+			main,
+			footer {
+				width: min(100% - 2rem, 760px);
+			}
+
+			.about-art {
+				margin: 0 auto 2.5rem;
+			}
+		}
+	</style>
+</html>
