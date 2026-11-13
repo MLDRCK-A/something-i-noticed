@@ -2,7 +2,11 @@
 import { getCollection } from "astro:content";
 
 const siteTitle = "Something I Noticed";
-const siteDescription = "Things I notice, and where they take me.";
+
+const siteTagline = "Things I notice, and where they take me.";
+
+const siteDescription =
+	"A little corner of the internet where I write about things I've noticed, experiences I've had, and the thoughts that followed.";
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 
@@ -61,7 +65,7 @@ const latestPiece = pieces[0];
 					<h1>
 						Something I <span>Noticed</span>
 					</h1>
-					<p>{siteDescription}</p>
+					<p>{siteTagline}</p>
 				</div>
 
 				<img
