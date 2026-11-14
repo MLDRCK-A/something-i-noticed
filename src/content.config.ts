@@ -26,7 +26,7 @@ const pieces = defineCollection({
 				.object({
 					message: z.string().default("Thanks for reading."),
 					supportText: z.string().optional(),
-					image: z.string().default("/images/site/support-caveman.png"),
+					image: z.string().default("/images/site/support-caveman.webp"),
 					imageAlt: z.string().default("A friendly caveman giving a thumbs-up"),
 					showSupport: z.boolean().default(false),
 				})
@@ -38,4 +38,29 @@ const pieces = defineCollection({
 		}),
 });
 
-export const collections = { pieces };
+const entries = defineCollection({
+	loader: glob({
+		pattern: "**/*.md",
+		base: "./src/data/entries",
+	}),
+
+	schema: z
+		.object({
+			title: z.string(),
+			description: z.string().optional(),
+			published: z.coerce.date().optional(),
+			draft: z.boolean().default(false),
+
+			coverImage: z.string().optional(),
+			coverImageAlt: z.string().optional(),
+
+			socialImage: z.string().optional(),
+			socialImageAlt: z.string().optional(),
+		})
+		.refine((entry) => entry.draft || entry.published, {
+			message: "Published entries must have a publication date.",
+			path: ["published"],
+		}),
+});
+
+export const collections = { pieces, entries };

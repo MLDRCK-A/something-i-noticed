@@ -85,6 +85,7 @@ const socialImageURL = new URL(
 	<body>
 		<main class="paper">
 			<nav class="article-home-nav" aria-label="Site navigation">
+				<a href="/pieces/">← Pieces</a>
 				<a href="/">Something I Noticed</a>
 			</nav>
 			<article>
@@ -288,6 +289,10 @@ const socialImageURL = new URL(
 		}
 
 		.article-home-nav {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			gap: 1rem;
 			padding-block: 1.25rem;
 		}
 
@@ -339,7 +344,6 @@ const socialImageURL = new URL(
 			height: 60px;
 			margin-top: -50px;
 			margin-bottom: -31px;
-			background-image: url("/images/site/article-bottom-grass.png?v=9");
 
 			background-size: 100% 100%;
 		}

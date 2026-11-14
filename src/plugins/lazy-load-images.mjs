@@ -47,11 +47,17 @@ export default function lazyLoadImages() {
     }
 
     return async function (tree) {
+        let imageCount = 0;
+
         async function visit(node) {
             if (node.type === "element" && node.tagName === "img") {
                 node.properties ??= {};
 
-                node.properties.loading ??= "lazy";
+                imageCount++;
+
+                node.properties.loading ??=
+                    imageCount === 1 ? "eager" : "lazy";
+
                 node.properties.decoding ??= "async";
 
                 const src = node.properties.src;
@@ -71,7 +77,9 @@ export default function lazyLoadImages() {
             }
 
             if (node.children) {
-                await Promise.all(node.children.map(visit));
+                for (const child of node.children) {
+                    await visit(child);
+                }
             }
         }
 

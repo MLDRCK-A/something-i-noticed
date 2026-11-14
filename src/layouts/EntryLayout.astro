@@ -1,0 +1,283 @@
+---
+const {
+  title,
+  description = "",
+  published,
+  socialImage,
+  socialImageAlt,
+} = Astro.props;
+
+const formattedDate = published
+  ? published.toLocaleDateString("en-US", {
+      year: "numeric",
+      month: "long",
+      day: "numeric",
+      timeZone: "UTC",
+    })
+  : null;
+
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const socialImageURL = new URL(
+  socialImage ?? "/images/social/default.png",
+  Astro.site,
+);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title} | Something I Noticed</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalURL} />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title="Something I Noticed"
+      href="/rss.xml"
+    />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Something I Noticed" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:image" content={socialImageURL} />
+    {socialImageAlt && (
+      <meta property="og:image:alt" content={socialImageAlt} />
+    )}
+    {published && (
+      <meta
+        property="article:published_time"
+        content={published.toISOString()}
+      />
+    )}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={socialImageURL} />
+    {socialImageAlt && (
+      <meta name="twitter:image:alt" content={socialImageAlt} />
+    )}
+  </head>
+
+  <body>
+    <main class="paper">
+      <nav class="article-home-nav" aria-label="Site navigation">
+        <a href="/entries/">← Entries</a>
+        <a href="/">Something I Noticed</a>
+      </nav>
+
+      <article>
+        <header>
+          <h1>{title}</h1>
+
+          {description && <p class="description">{description}</p>}
+
+          {published && formattedDate && (
+            <div class="article-meta">
+              <time datetime={published.toISOString()}>{formattedDate}</time>
+            </div>
+          )}
+        </header>
+
+        <div class="prose">
+          <slot />
+        </div>
+      </article>
+    </main>
+
+    <footer>
+      <a href="/">Something I Noticed</a>
+    </footer>
+  </body>
+
+  <style>
+    :global(*) {
+      box-sizing: border-box;
+    }
+
+    :global(html),
+    :global(body) {
+      background: #0b2118;
+    }
+
+    :global(body) {
+      margin: 0;
+      color: #20251f;
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.75;
+    }
+
+    .paper {
+      width: 100%;
+      background: #f2efe6;
+    }
+
+    .article-home-nav,
+    article {
+      width: min(100% - 3rem, 720px);
+      margin-inline: auto;
+    }
+
+    /* Navigation */
+
+    .article-home-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding-block: 1.25rem;
+    }
+
+    .article-home-nav a {
+      color: #294e38;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .article-home-nav a:hover,
+    .article-home-nav a:focus-visible {
+      color: #52735f;
+      text-decoration: underline;
+    }
+
+    /* Article */
+
+    article {
+      padding-block: 1rem clamp(5rem, 10vw, 8rem);
+    }
+
+    header {
+      margin-bottom: clamp(2.5rem, 6vw, 4rem);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2.6rem, 7vw, 5.2rem);
+      font-weight: 500;
+      letter-spacing: -0.045em;
+      line-height: 1;
+    }
+
+    .description {
+      max-width: 640px;
+      margin-block: 1.5rem 0.75rem;
+      color: #596158;
+      font-size: clamp(1.1rem, 2vw, 1.3rem);
+      line-height: 1.55;
+    }
+
+    .article-meta {
+      color: #778078;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 0.85rem;
+    }
+
+    /* Article content */
+
+    .prose {
+      font-size: clamp(1.05rem, 1.5vw, 1.18rem);
+    }
+
+    .prose :global(p) {
+      margin-block: 0 1.5em;
+    }
+
+    .prose :global(h2) {
+      margin-block: 1.5em 0.75em;
+      font-size: clamp(1.7rem, 4vw, 2.3rem);
+      line-height: 1.2;
+    }
+
+    .prose :global(h3) {
+      margin-block: 2em 0.75em;
+      font-size: 1.4rem;
+      line-height: 1.3;
+    }
+
+    /* Images and captions */
+
+    .prose :global(img) {
+      display: block;
+      width: 100%;
+      max-width: 500px;
+      height: auto;
+      margin: 3rem auto;
+    }
+
+    .prose :global(figure) {
+      width: 100%;
+      max-width: 500px;
+      margin: 3rem auto;
+    }
+
+    .prose :global(figure img) {
+      margin: 0;
+    }
+
+    .prose :global(figcaption) {
+      margin-top: 0.5rem;
+      color: #666;
+      font-size: 0.85rem;
+      line-height: 1.5;
+      text-align: center;
+    }
+
+    .prose :global(blockquote) {
+      margin: 2.5rem 0;
+      padding-left: 1.5rem;
+      border-left: 2px solid #78927f;
+      color: #4e574f;
+      font-style: italic;
+    }
+
+    /* Footer */
+
+    footer {
+      width: min(100% - 3rem, 1100px);
+      margin-inline: auto;
+      padding-block: 3rem;
+      border-top: 1px solid rgba(237, 243, 236, 0.14);
+    }
+
+    footer a {
+      color: #a9cbb2;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    footer a:hover,
+    footer a:focus-visible {
+      color: #edf3ec;
+    }
+
+    /* Mobile */
+
+    @media (max-width: 600px) {
+      .article-home-nav,
+      article,
+      footer {
+        width: calc(100% - 2rem);
+      }
+
+      .article-home-nav {
+        padding-block: 1rem;
+      }
+
+      article {
+        padding-block: 0.75rem 5rem;
+      }
+
+      h1 {
+        font-size: clamp(2.5rem, 13vw, 4rem);
+      }
+    }
+  </style>
+</html>
