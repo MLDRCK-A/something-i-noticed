@@ -13,14 +13,22 @@ const socialImageAlt =
 
 const pieces = (await getCollection("pieces"))
 	.filter((piece) => !piece.data.draft && piece.data.published)
-	.sort((a, b) => b.data.published.getTime() - a.data.published.getTime());
+	.sort(
+		(a, b) =>
+			(b.data.published?.getTime() ?? 0) -
+			(a.data.published?.getTime() ?? 0),
+	);
 
 const latestPiece = pieces[0];
 
 const entries = (await getCollection("entries"))
 	.filter((entry) => !entry.data.draft && entry.data.published)
-	.sort((a, b) => b.data.published.getTime() - a.data.published.getTime());
-
+	.sort(
+		(a, b) =>
+			(b.data.published?.getTime() ?? 0) -
+			(a.data.published?.getTime() ?? 0),
+	);
+	
 const latestEntry = entries[0];
 ---
 

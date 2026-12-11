@@ -14,7 +14,11 @@ const socialImageAlt =
 
 const pieces = (await getCollection("pieces"))
     .filter((piece) => !piece.data.draft)
-    .sort((a, b) => b.data.published.getTime() - a.data.published.getTime());
+    .sort(
+        (a, b) =>
+            (b.data.published?.getTime() ?? 0) -
+            (a.data.published?.getTime() ?? 0),
+    );
 ---
 
 <html lang="en">

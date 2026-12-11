@@ -30,7 +30,7 @@ const pieces = defineCollection({
 					imageAlt: z.string().default("A friendly caveman giving a thumbs-up"),
 					showSupport: z.boolean().default(false),
 				})
-				.default({}),
+				.prefault({}),
 		})
 		.refine((piece) => piece.draft || piece.published, {
 			message: "Published pieces must have a publication date.",

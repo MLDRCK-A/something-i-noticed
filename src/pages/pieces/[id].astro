@@ -21,7 +21,7 @@ const { Content, headings } = await render(piece);
 const chapters = headings.filter((heading) => heading.depth === 2);
 const wordsPerMinute = 200;
 
-const plainText = piece.body
+const plainText = (piece.body ?? "")
 	.replace(/```[\s\S]*?```/g, " ")
 	.replace(/<[^>]*>/g, " ")
 	.replace(/!\[([^\]]*)\]\([^)]*\)/g, " ")
@@ -40,11 +40,13 @@ const readingMinutes = Math.max(1, Math.ceil(wordCount / wordsPerMinute));
 	published={piece.data.published}
 	readingMinutes={readingMinutes}
 	readingTimeLabel={piece.data.readingTimeLabel}
-	chapters={piece.data.tableOfContents === false
-		? []
-		: piece.data.tableOfContents === true || chapters.length >= 5
-			? chapters
-			: []}
+	chapters={
+		piece.data.tableOfContents === false
+			? []
+			: piece.data.tableOfContents === true || chapters.length >= 5
+				? chapters
+				: []
+	}
 	coverImage={piece.data.coverImage}
 	coverImageAlt={piece.data.coverImageAlt}
 	socialImage={piece.data.socialImage}
